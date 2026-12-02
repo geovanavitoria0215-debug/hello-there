@@ -22,6 +22,13 @@
       "when": 1796212083210,
       "tag": "0002_harden_trigger_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796212259197,
+      "tag": "0003_restrict_item_photos_read_policy",
+      "breakpoints": true
     }
   ]
 }
