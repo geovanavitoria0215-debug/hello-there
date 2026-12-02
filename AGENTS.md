@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+
+- Keep `item-photos` as a private bucket and sign uploaded photo paths server-side in `src/lib/items.server.ts` after row authorization, so workspace private-bucket policies and student privacy stay intact.
+- Store school roles (`aluno`, `professor`, `admin`) exclusively in `public.user_roles`, default every new signup to `aluno`, and verify admin actions via `public.has_role` before calling privileged mutations.
+- Keep public item queries restricted to safe non-personal columns (`approved = true`), never exposing reporter IDs, emails, phone numbers, or addresses.
